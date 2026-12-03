@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'financial_dashboard_screen.dart';
 import 'provider_management_screen.dart';
+import 'admin_dashboard_screen.dart';
 
 class GovernanceFinanceScreen extends StatelessWidget {
   const GovernanceFinanceScreen({super.key});
@@ -30,6 +31,15 @@ class GovernanceFinanceScreen extends StatelessWidget {
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FinancialDashboardScreen())),
                 icon: const Icon(Icons.analytics_outlined),
                 label: const Text('Abrir painel financeiro demonstrativo'),
+              ),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AdminDashboardScreen())),
+                icon: const Icon(Icons.admin_panel_settings_outlined),
+                label: const Text('Abrir central administrativa demonstrativa'),
               ),
             ),
             const SizedBox(height: 10),

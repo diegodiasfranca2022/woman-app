@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'occurrence_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -53,6 +54,22 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 12),
             const Center(child: Text('Toque para conhecer a demonstração', style: TextStyle(color: Colors.black45, fontSize: 12))),
             const SizedBox(height: 28),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const OccurrenceScreen()),
+                ),
+                icon: const Icon(Icons.assignment_outlined),
+                label: const Text('Classificar uma situação'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppTheme.wine,
+                  side: const BorderSide(color: AppTheme.antiqueRose),
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
             _feature(context, Icons.shield_outlined, 'Proteção essencial', 'Informações e recursos básicos de segurança.'),
             _feature(context, Icons.people_outline, 'Rede de apoio', 'Área planejada para contatos e serviços de apoio.'),
             _feature(context, Icons.health_and_safety_outlined, 'Orientações', 'Conteúdos úteis para prevenção e preparação.'),

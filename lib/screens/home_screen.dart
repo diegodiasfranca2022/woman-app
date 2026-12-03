@@ -4,6 +4,7 @@ import 'occurrence_screen.dart';
 import 'profile_screen.dart';
 import 'support_network_screen.dart';
 import 'trusted_contacts_screen.dart';
+import 'governance_finance_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -77,6 +78,7 @@ class HomeScreen extends StatelessWidget {
             _feature(context, Icons.people_outline, 'Rede de apoio', 'Canais públicos e serviços de apoio.', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SupportNetworkScreen()))),
             _feature(context, Icons.favorite_border, 'Contatos de confiança', 'Rede pessoal e apresentação do Premium.', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrustedContactsScreen()))),
             _feature(context, Icons.health_and_safety_outlined, 'Orientações', 'Conteúdos úteis para prevenção e preparação.'),
+            _feature(context, Icons.account_balance_outlined, 'Governança e transparência', 'Regras, segurança e sustentabilidade financeira.', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GovernanceFinanceScreen()))),
             const SizedBox(height: 12),
             const Text('WOMAN está em desenvolvimento. Recursos de acionamento real serão liberados somente após testes e integrações autorizadas.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Colors.black54)),
           ],

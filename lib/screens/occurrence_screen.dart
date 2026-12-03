@@ -40,7 +40,8 @@ class _OccurrenceScreenState extends State<OccurrenceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final selected = levels.where((level) => level.name == selectedLevel).firstOrNull;
+    final matches = levels.where((level) => level.name == selectedLevel);
+    final selected = matches.isEmpty ? null : matches.first;
     return Scaffold(
       appBar: AppBar(title: const Text('Classificação da situação')),
       body: SafeArea(

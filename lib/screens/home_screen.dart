@@ -7,6 +7,7 @@ import 'trusted_contacts_screen.dart';
 import 'governance_finance_screen.dart';
 import 'occurrence_history_screen.dart';
 import 'provider_management_screen.dart';
+import 'access_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -19,7 +20,7 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: 'Perfil',
-            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProfileScreen())),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AccessScreen())),
             icon: const Icon(Icons.account_circle_outlined),
           ),
         ],

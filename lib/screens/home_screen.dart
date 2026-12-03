@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'occurrence_screen.dart';
 import 'profile_screen.dart';
+import 'support_network_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -72,7 +73,7 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             _feature(context, Icons.shield_outlined, 'Proteção essencial', 'Informações e recursos básicos de segurança.'),
-            _feature(context, Icons.people_outline, 'Rede de apoio', 'Área planejada para contatos e serviços de apoio.'),
+            _feature(context, Icons.people_outline, 'Rede de apoio', 'Canais públicos e serviços de apoio.', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SupportNetworkScreen()))),
             _feature(context, Icons.health_and_safety_outlined, 'Orientações', 'Conteúdos úteis para prevenção e preparação.'),
             const SizedBox(height: 12),
             const Text('WOMAN está em desenvolvimento. Recursos de acionamento real serão liberados somente após testes e integrações autorizadas.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Colors.black54)),
@@ -82,7 +83,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _feature(BuildContext context, IconData icon, String title, String subtitle) {
+  Widget _feature(BuildContext context, IconData icon, String title, String subtitle, {VoidCallback? onTap}) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
@@ -91,7 +92,7 @@ class HomeScreen extends StatelessWidget {
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, color: AppTheme.wine)),
         subtitle: Text(subtitle),
         trailing: const Icon(Icons.chevron_right, color: AppTheme.antiqueRose),
-        onTap: () => _showInfo(context, title, subtitle),
+        onTap: onTap ?? () => _showInfo(context, title, subtitle),
       ),
     );
   }

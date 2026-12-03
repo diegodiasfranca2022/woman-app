@@ -25,12 +25,20 @@ flutter pub get
 flutter run
 ```
 
+## Telas adicionadas ao protótipo
+
+- Cadastro e perfil demonstrativos, sem envio ou armazenamento de dados.
+- Acesso demonstrativo com campos desativados; não recebe credenciais.
+- Classificação e histórico fictício de ocorrências.
+- Rede de apoio, contatos de confiança e governança.
+- Gestão demonstrativa de prestadores e painel administrativo/financeiro.
+
 ## Próximas etapas
 
-1. Fluxo de cadastro e consentimentos, com proteção de dados desde o início.
-2. Classificação de ocorrência e tela de confirmação segura.
-3. Backend autenticado, banco de dados e registro de eventos.
-4. Integrações oficiais e privadas somente após validação técnica, jurídica e autorização dos parceiros.
-5. Testes de segurança, acessibilidade e funcionamento offline.
+1. Definir e configurar o provedor de autenticação e os ambientes de desenvolvimento/teste/produção.
+2. Implementar confirmação de e-mail, recuperação de conta, proteção contra abuso e autorização no servidor.
+3. Criar backend e banco de dados com regras de acesso e trilhas de auditoria.
+4. Revisar LGPD, contratos, segurança e fluxos de emergência antes de qualquer operação real.
+5. Testar Android, iOS, acessibilidade, segurança e funcionamento offline.
 
 Nunca armazenar senhas, chaves ou credenciais neste repositório.

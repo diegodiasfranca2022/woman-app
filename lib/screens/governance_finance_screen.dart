@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'financial_dashboard_screen.dart';
 
 class GovernanceFinanceScreen extends StatelessWidget {
   const GovernanceFinanceScreen({super.key});
@@ -22,6 +23,15 @@ class GovernanceFinanceScreen extends StatelessWidget {
               style: TextStyle(color: Colors.black54, height: 1.4),
             ),
             const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FinancialDashboardScreen())),
+                icon: const Icon(Icons.analytics_outlined),
+                label: const Text('Abrir painel financeiro demonstrativo'),
+              ),
+            ),
+            const SizedBox(height: 12),
             _heading('Governança e conformidade'),
             _item(
               Icons.privacy_tip_outlined,

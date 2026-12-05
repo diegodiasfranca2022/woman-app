@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'provider_registration_screen.dart';
 
 enum ProviderStatus { pending, underReview, approvedDemo, suspended }
 
@@ -63,6 +64,22 @@ class ProviderManagementScreen extends StatelessWidget {
             const Text(
               'Painel administrativo demonstrativo. Os nomes, regiões e situações abaixo são fictícios. Nenhum cadastro ou documento real é recebido nesta versão.',
               style: TextStyle(color: Colors.black54, height: 1.4),
+            ),
+            const SizedBox(height: 18),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const ProviderRegistrationScreen()),
+                ),
+                icon: const Icon(Icons.person_add_alt_1),
+                label: const Text('Solicitar credenciamento'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.wine,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+              ),
             ),
             const SizedBox(height: 18),
             _sectionTitle('Categorias planejadas'),

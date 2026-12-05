@@ -2,9 +2,17 @@
 
 Aplicativo multiplataforma de apoio à proteção e segurança, em português brasileiro.
 
-## Estado atual
+## Estado atual — protótipo em evolução
 
-Esta é a primeira base executável da interface Flutter. O botão SOS desta versão é demonstrativo: **não envia alertas, não chama serviços públicos e não substitui os canais oficiais de emergência**.
+O repositório contém uma interface Flutter demonstrativa e documentação de arquitetura, segurança e preparação para lançamento. **Ainda não é um serviço de proteção operacional nem está pronto para uso público.**
+
+No protótipo atual:
+- SOS é apenas demonstrativo: não envia alertas, não chama serviços públicos e não substitui os canais oficiais de emergência.
+- Cadastro, autenticação, perfil, histórico, contatos, credenciamento, administração e financeiro não estão conectados a um backend real.
+- Não há banco de dados operacional, notificações de socorro, compartilhamento real de localização, pagamentos ou repasses.
+- Os dados e valores exibidos em painéis são fictícios ou mantidos somente durante a demonstração.
+
+Não informe dados pessoais ou de ocorrências reais nesta versão. Em uma emergência real, procure diretamente os canais oficiais de emergência da sua região.
 
 ## Identidade visual
 
@@ -13,32 +21,47 @@ Esta é a primeira base executável da interface Flutter. O botão SOS desta ver
 - Vinho: #702D49
 - Rosé gold: #C6A06A
 
-## Requisitos
+## Requisitos de desenvolvimento
 
-- Flutter estável instalado
+- Flutter estável
 - Dart compatível com a versão do Flutter
+- Android Studio/SDK para builds Android
+- Xcode em macOS para builds iOS
 
-## Executar
+## Gerar pastas nativas e web
+
+O repositório mantém o código Dart como base. Para gerar os projetos de plataforma localmente:
+
+```bash
+flutter create . --platforms=android,ios,web
+```
+
+Para incluir também desktop depois de validar os requisitos específicos:
+
+```bash
+flutter create . --platforms=android,ios,web,windows,macos,linux
+```
+
+iOS só pode ser compilado e assinado em macOS com Xcode. Publicação exige contas e credenciais próprias da pessoa ou organização responsável.
+
+## Executar e validar
 
 ```bash
 flutter pub get
+flutter analyze
+flutter test
 flutter run
 ```
 
-## Telas adicionadas ao protótipo
+O workflow do GitHub Actions executa análise estática, teste de interface e builds de verificação para web e Android; em macOS, verifica a compilação iOS sem assinatura. Builds de CI não equivalem a homologação de segurança, aprovação de loja ou prontidão operacional.
 
-- Cadastro e perfil demonstrativos, sem envio ou armazenamento de dados.
-- Acesso demonstrativo com campos desativados; não recebe credenciais.
-- Classificação e histórico fictício de ocorrências.
-- Rede de apoio, contatos de confiança e governança.
-- Gestão demonstrativa de prestadores e painel administrativo/financeiro.
+## Documentação
 
-## Próximas etapas
+- [Arquitetura e roteiro de produção](docs/ARQUITETURA_E_ROTEIRO_DE_PRODUCAO.md)
+- [Checklist de segurança, privacidade e operação](docs/SEGURANCA_E_PRIVACIDADE_CHECKLIST.md)
 
-1. Definir e configurar o provedor de autenticação e os ambientes de desenvolvimento/teste/produção.
-2. Implementar confirmação de e-mail, recuperação de conta, proteção contra abuso e autorização no servidor.
-3. Criar backend e banco de dados com regras de acesso e trilhas de auditoria.
-4. Revisar LGPD, contratos, segurança e fluxos de emergência antes de qualquer operação real.
-5. Testar Android, iOS, acessibilidade, segurança e funcionamento offline.
+## Critério para lançamento
 
-Nunca armazenar senhas, chaves ou credenciais neste repositório.
+Antes de receber dados reais ou divulgar o WOMAN como serviço ativo, ainda será necessário implementar e testar backend, autenticação, banco de dados, autorização, notificações, integrações autorizadas, atendimento/contingência, pagamentos, monitoramento e suporte. Também será necessária revisão jurídica e de privacidade, testes em aparelhos reais, materiais e declarações das lojas e aprovação das plataformas.
+
+Nunca armazenar senhas, chaves, tokens ou credenciais neste repositório.

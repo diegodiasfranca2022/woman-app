@@ -60,5 +60,11 @@ jobs:
           cache-dependency-path: api/package.json
       - name: Install API dependencies
         run: npm install
+      - name: Validate database schema
+        run: npm run prisma:validate
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/woman_ci?schema=public
+      - name: Generate Prisma Client
+        run: npm run prisma:generate
       - name: Compile API
         run: npm run build

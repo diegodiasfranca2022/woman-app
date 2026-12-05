@@ -1,0 +1,47 @@
+name: Flutter quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate native and web platform scaffolding
+        run: flutter create . --platforms=android,ios,web
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Analyze Dart code
+        run: flutter analyze
+      - name: Run automated tests
+        run: flutter test
+      - name: Build web release
+        run: flutter build web --release
+      - name: Build Android APK
+        run: flutter build apk --release
+
+  ios-build-check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate iOS platform scaffolding
+        run: flutter create . --platforms=ios
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Build iOS without code signing
+        run: flutter build ios --release --no-codesign

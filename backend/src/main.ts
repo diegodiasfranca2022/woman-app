@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import 'reflect-metadata';
+import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
@@ -11,6 +12,11 @@ async function bootstrap() {
 
   app.use(helmet());
   app.setGlobalPrefix('api/v1');
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,
+    forbidNonWhitelisted: true,
+    transform: true,
+  }));
 
   const allowedOrigins = env.CORS_ORIGINS.split(',')
     .map((origin) => origin.trim())
@@ -24,7 +30,7 @@ async function bootstrap() {
       }
       callback(new Error('Origem não autorizada pelo CORS.'), false);
     },
-    methods: ['GET', 'HEAD', 'OPTIONS'],
+    methods: ['GET', 'HEAD', 'OPTIONS', 'POST'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: false,
   });

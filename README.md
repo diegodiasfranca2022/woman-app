@@ -59,6 +59,9 @@ O workflow do GitHub Actions executa análise estática, teste de interface e bu
 
 - [Arquitetura e roteiro de produção](docs/ARQUITETURA_E_ROTEIRO_DE_PRODUCAO.md)
 - [Checklist de segurança, privacidade e operação](docs/SEGURANCA_E_PRIVACIDADE_CHECKLIST.md)
+- [Regras financeiras e contratuais — Etapa 17](docs/financial_and_contract_rules.md)
+- [Contrato da API financeira — Etapa 18](docs/ETAPA_18_API_FINANCEIRA_E_INTEGRACAO.md)
+- [Esquema financeiro PostgreSQL — Etapa 18](docs/ETAPA_18_SCHEMA_FINANCEIRO_POSTGRESQL.sql)
 
 ## Critério para lançamento
 

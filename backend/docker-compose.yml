@@ -1,0 +1,22 @@
+# Ambiente local de desenvolvimento. Não reutilize credenciais deste arquivo em produção.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: woman-postgres-local
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: woman_dev
+      POSTGRES_PASSWORD: woman_local_dev_only
+      POSTGRES_DB: woman_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - woman_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U woman_dev -d woman_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  woman_postgres_data:

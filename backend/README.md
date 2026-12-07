@@ -1,50 +1,38 @@
 # WOMAN API — backend em evolução
 
-Esta pasta contém a API HTTP do projeto, separada do aplicativo Flutter.
+API HTTP separada do aplicativo Flutter.
 
-## Requisitos
+## Requisitos e execução local
 
-- Node.js 20.11 ou superior
-- npm
-- Docker com Docker Compose para PostgreSQL local, ou PostgreSQL 16 compatível
+- Node.js 20.11 ou superior, npm e Docker Compose.
+- Copie `.env.example` para `.env`; inicie o PostgreSQL com `docker compose up -d postgres`.
+- Execute `npm install`, `npm run db:generate`, `npm run db:migrate:dev -- --name initial_schema` e `npm run start:dev`.
+- Health check: `GET http://localhost:3000/api/v1/health`.
 
-## Executar em ambiente local
+## Endpoints implementados na base
 
-1. Entre na pasta: `cd backend`.
-2. Copie `.env.example` para `.env`.
-3. Inicie o banco: `docker compose up -d postgres`.
-4. Instale: `npm install`.
-5. Gere o cliente: `npm run db:generate`.
-6. Crie a migração: `npm run db:migrate:dev -- --name initial_schema`.
-7. Inicie: `npm run start:dev`.
-8. Verifique `GET http://localhost:3000/api/v1/health`.
+- `GET /api/v1/health`: verifica API e conexão PostgreSQL.
+- `POST /api/v1/auth/register`: cadastro com hash Argon2id; conta criada como PENDING.
+- `POST /api/v1/auth/login`: login apenas de contas ACTIVE; JWT de acesso com validade de 15 minutos.
+- `GET /api/v1/auth/me`: rota protegida por Bearer token.
 
-## Endpoints desta base
+## Segurança adicionada
 
-- `GET /api/v1/health`: API e conexão PostgreSQL.
-- `POST /api/v1/auth/register`: cadastro inicial. Armazena senha com Argon2id e cria conta PENDING.
-- `POST /api/v1/auth/login`: login de contas ACTIVE; emite JWT com validade de 15 minutos.
-- `GET /api/v1/auth/me`: exemplo de rota protegida, exige `Authorization: Bearer <token>`.
+- Validação global de DTOs, removendo campos extras e rejeitando payloads não previstos.
+- Helmet e CORS por lista explícita de origens.
+- Limite global inicial de 30 requisições por minuto por identidade/IP, via Throttler. Ajustar após testes de carga e configurar proxy confiável corretamente antes de produção.
+- Segredo JWT validado no ambiente, nunca usar o valor demonstrativo do arquivo de exemplo em hospedagem.
+- Senhas com Argon2id; papel USER definido no servidor, nunca aceito do cliente.
+- Registro mínimo de auditoria.
 
-O cadastro não ativa a conta. O login recusa contas PENDING, SUSPENDED ou DELETED. A ativação administrativa e a confirmação de e-mail ainda precisam de fluxo seguro próprio. O JWT é um token de acesso curto; rotação e revogação de sessões ainda não foram implementadas.
+## Próximas tarefas obrigatórias
 
-## Configuração
+Confirmação de e-mail, envio por provedor real, recuperação de senha, ativação segura, rotação/revogação de sessões, autorização por recurso, MFA para administração, proteção antiabuso distribuída, testes automatizados, observabilidade e revisão independente ainda não estão completos.
 
-Além de `DATABASE_URL`, configure `JWT_ACCESS_SECRET` com segredo aleatório de alta entropia, com pelo menos 32 caracteres. O valor no `.env.example` é exclusivamente local e demonstrativo; nunca o use em hospedagem. Segredos de produção devem ficar em um gerenciador de segredos, nunca no GitHub.
+O schema reserva tokens de ação com hash, finalidade, validade e uso único para confirmação de e-mail/recuperação. **Não existe envio de e-mail nem endpoint funcional para esses fluxos nesta etapa.** A migração correspondente ainda precisa ser gerada e aplicada.
 
-## Modelo inicial
+Dados de ocorrência, localização precisa, documentos, contatos de confiança e dados de saúde não fazem parte do schema inicial. Não use dados reais nesta versão.
 
-- `users`: e-mail, telefone opcional, hash de senha, papel e estado da conta.
-- `user_profiles`: nome de exibição e localização administrativa opcional.
-- `refresh_tokens`: estrutura reservada para sessões renováveis.
-- `audit_logs`: metadados mínimos de ações, sem conteúdo livre de ocorrência.
+## Limites operacionais
 
-## Limites e privacidade
-
-Esta base não está pronta para receber dados reais. Confirmação de e-mail, recuperação de senha, rate limiting, MFA para funções administrativas, gestão/revogação de sessões, proteção contra abuso, testes automatizados e revisão independente ainda são necessários.
-
-Dados de ocorrência, localização precisa, documentos, contatos de confiança e informações de saúde não fazem parte do schema inicial. Exigirão minimização, criptografia, controles de acesso, política de retenção, avaliação de impacto e revisão jurídica/LGPD.
-
-## Operação real de proteção
-
-A API não envia SOS, não aciona polícia, SAMU ou outros serviços, não rastreia localização e não oferece monitoramento 24/7. Integrações futuras dependem de autorização, canal oficial ou contratual, testes, contingência e validação jurídica e técnica.
+A API não envia SOS, não aciona polícia, SAMU ou outros serviços, não rastreia localização e não oferece monitoramento 24/7. Integrações futuras dependem de autorização, canal oficial/contratual, testes, contingência e validação jurídica e técnica. Esta base não está pronta para produção.

@@ -1,36 +1,41 @@
-# WOMAN API — base inicial
+# WOMAN API — base inicial com PostgreSQL
 
-Esta pasta contém o primeiro serviço HTTP do projeto, separado do aplicativo Flutter.
+Esta pasta contém o serviço HTTP separado do aplicativo Flutter.
 
 ## Requisitos
 
 - Node.js 20.11 ou superior
 - npm
+- Docker com Docker Compose (para o banco local), ou PostgreSQL 16 compatível
 
 ## Executar localmente
 
-1. Entre nesta pasta: `cd backend`
-2. Instale as dependências: `npm install`
-3. Copie `.env.example` para `.env` e ajuste as origens autorizadas.
-4. Inicie em desenvolvimento: `npm run start:dev`
-5. Verifique: `GET http://localhost:3000/api/v1/health`
+1. Entre nesta pasta: `cd backend`.
+2. Copie `.env.example` para `.env`.
+3. Inicie o banco local: `docker compose up -d postgres`.
+4. Instale dependências: `npm install`.
+5. Gere o cliente: `npm run db:generate`.
+6. Crie a primeira migração: `npm run db:migrate:dev -- --name initial_schema`.
+7. Inicie a API: `npm run start:dev`.
+8. Verifique `GET http://localhost:3000/api/v1/health`.
 
-A rota de saúde confirma apenas que o processo HTTP responde. Não monitora ocorrências nem confirma que qualquer alerta foi recebido por terceiros.
+O endpoint deve retornar status da API e disponibilidade do banco. Se o banco estiver indisponível, responde HTTP 503. Esse endpoint não monitora ocorrências nem confirma que alertas chegaram a terceiros.
 
-## O que esta etapa entrega
+## Modelo inicial
 
-- NestJS com prefixo versionado `/api/v1`.
-- Cabeçalhos de segurança via Helmet.
-- CORS com lista explícita de origens.
-- Validação de variáveis de ambiente.
-- Endpoint simples de saúde.
+- `users`: e-mail normalizado pela aplicação, telefone opcional, hash de senha, papel e estado da conta.
+- `user_profiles`: nome de exibição e localização administrativa opcional.
+- `refresh_tokens`: somente hash do token, validade e revogação.
+- `audit_logs`: metadados mínimos de ações, sem campo livre para conteúdo de ocorrência.
 
-## Ainda não implementado
+A aplicação deverá normalizar e-mail antes de persistir. Nunca armazenar senha ou token em texto puro. O hash de senha deverá usar algoritmo apropriado para senhas, como Argon2id, com parâmetros revisados antes de produção.
 
-Autenticação, cadastro, perfis, permissões, PostgreSQL, trilha de auditoria, notificações, pagamentos, integração com serviços públicos/privados e tratamento de ocorrências. Não envie dados reais ou sensíveis para esta API inicial.
+## Limites desta etapa
 
-## Antes de produção
+O schema não significa que cadastro, login, recuperação de senha ou autorização já estejam implementados. Não existem ainda endpoints de usuário. Dados de ocorrência, localização precisa, documentos, contatos de confiança e informações de saúde não fazem parte deste schema inicial e exigirão desenho separado, minimização, criptografia, controles de acesso, política de retenção e avaliação de impacto à privacidade.
 
-Adicionar limites de requisição, logs sem dados pessoais, gestão de segredos, HTTPS, observabilidade, testes automatizados, política de retenção, backup e recuperação. Fazer revisão independente de segurança e privacidade. Configurar CORS somente com domínios efetivamente controlados pelo projeto.
+As credenciais do Docker Compose são exclusivamente locais e demonstrativas. Não as reutilize em hospedagem ou produção.
 
-A API não deve ser anunciada como serviço de proteção operacional até que as integrações, a operação humana de contingência e os testes necessários estejam concluídos.
+## Produção
+
+Usar segredo forte gerenciado fora do repositório, TLS, rede privada para o banco, usuário SQL com privilégio mínimo, backups criptografados e testados, migrações revisadas, monitoramento, limitação de requisições, auditoria protegida contra alteração e revisão independente de segurança e LGPD.

@@ -6,47 +6,45 @@ Esta pasta contém a API HTTP do projeto, separada do aplicativo Flutter.
 
 - Node.js 20.11 ou superior
 - npm
-- Docker com Docker Compose para o PostgreSQL local, ou PostgreSQL 16 compatível
+- Docker com Docker Compose para PostgreSQL local, ou PostgreSQL 16 compatível
 
-## Executar em ambiente local de desenvolvimento
+## Executar em ambiente local
 
 1. Entre na pasta: `cd backend`.
 2. Copie `.env.example` para `.env`.
 3. Inicie o banco: `docker compose up -d postgres`.
-4. Instale dependências: `npm install`.
+4. Instale: `npm install`.
 5. Gere o cliente: `npm run db:generate`.
-6. Crie a migração inicial: `npm run db:migrate:dev -- --name initial_schema`.
+6. Crie a migração: `npm run db:migrate:dev -- --name initial_schema`.
 7. Inicie: `npm run start:dev`.
 8. Verifique `GET http://localhost:3000/api/v1/health`.
 
-O endpoint de saúde verifica a API e a conexão com o banco. Não monitora ocorrências nem confirma entrega de alertas.
+## Endpoints desta base
 
-## Endpoints implementados nesta base
+- `GET /api/v1/health`: API e conexão PostgreSQL.
+- `POST /api/v1/auth/register`: cadastro inicial. Armazena senha com Argon2id e cria conta PENDING.
+- `POST /api/v1/auth/login`: login de contas ACTIVE; emite JWT com validade de 15 minutos.
+- `GET /api/v1/auth/me`: exemplo de rota protegida, exige `Authorization: Bearer <token>`.
 
-- `GET /api/v1/health`: verificação básica da API e do PostgreSQL.
-- `POST /api/v1/auth/register`: cadastro inicial, com e-mail, senha e nome de exibição opcional.
+O cadastro não ativa a conta. O login recusa contas PENDING, SUSPENDED ou DELETED. A ativação administrativa e a confirmação de e-mail ainda precisam de fluxo seguro próprio. O JWT é um token de acesso curto; rotação e revogação de sessões ainda não foram implementadas.
 
-O cadastro armazena a senha somente como hash Argon2id, normaliza o e-mail e cria a conta com estado `PENDING`. A API não aceita que o cliente escolha o papel/perfil de acesso. O retorno não inclui hash de senha.
+## Configuração
 
-### Limites da autenticação
+Além de `DATABASE_URL`, configure `JWT_ACCESS_SECRET` com segredo aleatório de alta entropia, com pelo menos 32 caracteres. O valor no `.env.example` é exclusivamente local e demonstrativo; nunca o use em hospedagem. Segredos de produção devem ficar em um gerenciador de segredos, nunca no GitHub.
 
-A confirmação de e-mail, login, emissão/rotação de tokens, encerramento de sessões, recuperação de senha, bloqueio progressivo e autorização por função ainda não estão implementados. Como a conta fica `PENDING`, este endpoint sozinho não concede acesso autenticado. Não use o cadastro com dados pessoais reais nesta fase de desenvolvimento.
-
-## Modelo inicial do banco
+## Modelo inicial
 
 - `users`: e-mail, telefone opcional, hash de senha, papel e estado da conta.
 - `user_profiles`: nome de exibição e localização administrativa opcional.
-- `refresh_tokens`: estrutura reservada para tokens armazenados como hash.
+- `refresh_tokens`: estrutura reservada para sessões renováveis.
 - `audit_logs`: metadados mínimos de ações, sem conteúdo livre de ocorrência.
 
-Dados de ocorrência, localização precisa, documentos, contatos de confiança e informações de saúde não fazem parte deste schema inicial. Exigirão desenho separado, minimização, criptografia, controles de acesso, política de retenção e avaliação de impacto à privacidade.
+## Limites e privacidade
 
-## Produção — bloqueada
+Esta base não está pronta para receber dados reais. Confirmação de e-mail, recuperação de senha, rate limiting, MFA para funções administrativas, gestão/revogação de sessões, proteção contra abuso, testes automatizados e revisão independente ainda são necessários.
 
-A implementação atual é uma base de desenvolvimento, não um serviço pronto para receber usuários. Antes de produção, exigir confirmação de e-mail, testes automatizados, limitação de requisições, política de senha e recuperação, gestão de sessão, autorização, monitoramento, revisão de segurança, revisão jurídica e avaliação LGPD.
-
-As credenciais do Docker Compose são exclusivamente locais e demonstrativas. Não as reutilize em hospedagem ou produção. Nunca commite segredos, chaves ou tokens.
+Dados de ocorrência, localização precisa, documentos, contatos de confiança e informações de saúde não fazem parte do schema inicial. Exigirão minimização, criptografia, controles de acesso, política de retenção, avaliação de impacto e revisão jurídica/LGPD.
 
 ## Operação real de proteção
 
-A API não envia SOS, não aciona polícia, SAMU ou outros serviços, não rastreia localização e não oferece monitoramento 24/7. Qualquer integração futura depende de canal oficial/contratual, autorização, testes, contingência e validação jurídica e técnica.
+A API não envia SOS, não aciona polícia, SAMU ou outros serviços, não rastreia localização e não oferece monitoramento 24/7. Integrações futuras dependem de autorização, canal oficial ou contratual, testes, contingência e validação jurídica e técnica.

@@ -4,11 +4,11 @@ Aplicativo multiplataforma de apoio à proteção e segurança, em português br
 
 ## Estado atual — protótipo em evolução
 
-O repositório contém uma interface Flutter demonstrativa, documentação e uma API em construção. **Ainda não é um serviço de proteção operacional nem está pronto para uso público.**
+O repositório contém interface Flutter demonstrativa, documentação e API em construção. **Ainda não é serviço de proteção operacional nem está pronto para uso público.**
 
-- O SOS é demonstrativo: não envia alertas, não chama serviços públicos e não substitui canais oficiais de emergência.
-- A API tem rota de saúde, cadastro inicial, login JWT de curta duração e uma rota protegida de perfil.
-- Cadastro cria conta PENDING; não há confirmação de e-mail nem ativação automática.
+- SOS demonstrativo: não envia alertas, não chama serviços públicos e não substitui canais oficiais de emergência.
+- API: saúde, cadastro inicial, login JWT curto, rota protegida de perfil e limite inicial de requisições.
+- Cadastro cria conta PENDING; confirmação de e-mail ainda não está conectada.
 - Não há notificações de socorro, localização compartilhada, pagamentos ou repasses operacionais.
 - Não informe dados pessoais ou ocorrências reais nesta versão. Em emergência real, procure diretamente os canais oficiais de emergência da sua região.
 
@@ -42,13 +42,14 @@ flutter test
 ## Etapas registradas
 
 - Etapas 17–18: regras financeiras, contrato da API e schema financeiro.
-- Etapa 19: base NestJS e rota de saúde.
+- Etapa 19: base NestJS e health check.
 - Etapa 20: PostgreSQL/Prisma.
-- Etapa 21: cadastro inicial com hash Argon2id, validação e auditoria.
-- Etapas 22–23: login JWT de curta duração e rota protegida de perfil.
+- Etapa 21: cadastro Argon2id.
+- Etapas 22–23: login JWT e rota protegida.
+- Etapa 24 (fundação): tokens de ação de conta com hash/validade/uso único e limite inicial de requisições.
 
 ## Antes do lançamento
 
-Ainda faltam confirmação de e-mail, recuperação de conta, gestão de sessões, autorização completa, banco hospedado, testes, notificações, integrações formalmente autorizadas, operação de atendimento e contingência, pagamentos, monitoramento, revisão jurídica/LGPD e homologação em aparelhos reais e lojas.
+Faltam confirmação e envio de e-mail, recuperação de conta, gestão de sessões, autorização completa, migrações/testes, banco hospedado, notificações, integrações formalmente autorizadas, atendimento e contingência, pagamentos, monitoramento, revisão jurídica/LGPD e homologação em aparelhos reais e lojas.
 
 Nunca commitar senhas, tokens ou segredos. O código atual é uma base de desenvolvimento, não um serviço ativo de proteção.

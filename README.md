@@ -75,3 +75,11 @@ Nunca armazenar senhas, chaves, tokens ou credenciais neste repositório.
 - [Código-fonte do backend](backend/src/main.ts)
 
 A API inicial oferece somente uma rota de saúde. Cadastro, autenticação, banco de dados e integrações ainda não estão implementados.
+
+## Banco de dados — Etapa 20
+
+- [Configuração e modelo PostgreSQL/Prisma](backend/README.md)
+- [Schema inicial do banco](backend/prisma/schema.prisma)
+- [Ambiente PostgreSQL local](backend/docker-compose.yml)
+
+O schema é inicial e não implementa cadastro/login nem processamento de ocorrências. Credenciais do ambiente local são demonstrativas e não devem ser reutilizadas em produção.

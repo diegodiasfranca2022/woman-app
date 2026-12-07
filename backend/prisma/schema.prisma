@@ -21,18 +21,25 @@ enum UserRole {
   ADMIN
 }
 
+enum AccountTokenType {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
 model User {
-  id           String       @id @default(uuid()) @db.Uuid
-  email        String       @unique @db.VarChar(254)
-  phone        String?      @db.VarChar(32)
-  passwordHash String       @map("password_hash") @db.VarChar(255)
-  status       UserStatus   @default(PENDING)
-  role         UserRole     @default(USER)
-  profile      UserProfile?
-  refreshTokens RefreshToken[]
-  auditEvents  AuditLog[]   @relation("AuditActor")
-  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id             String             @id @default(uuid()) @db.Uuid
+  email          String             @unique @db.VarChar(254)
+  emailVerifiedAt DateTime?         @map("email_verified_at") @db.Timestamptz(6)
+  phone          String?            @db.VarChar(32)
+  passwordHash   String             @map("password_hash") @db.VarChar(255)
+  status         UserStatus         @default(PENDING)
+  role           UserRole           @default(USER)
+  profile        UserProfile?
+  refreshTokens  RefreshToken[]
+  actionTokens   AccountActionToken[]
+  auditEvents    AuditLog[]         @relation("AuditActor")
+  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   @@map("users")
 }
@@ -48,6 +55,20 @@ model UserProfile {
   updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   @@map("user_profiles")
+}
+
+model AccountActionToken {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  tokenHash String           @unique @map("token_hash") @db.VarChar(64)
+  type      AccountTokenType
+  expiresAt DateTime         @map("expires_at") @db.Timestamptz(6)
+  usedAt    DateTime?        @map("used_at") @db.Timestamptz(6)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type, expiresAt])
+  @@map("account_action_tokens")
 }
 
 model RefreshToken {

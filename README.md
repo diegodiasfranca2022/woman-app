@@ -68,3 +68,10 @@ O workflow do GitHub Actions executa análise estática, teste de interface e bu
 Antes de receber dados reais ou divulgar o WOMAN como serviço ativo, ainda será necessário implementar e testar backend, autenticação, banco de dados, autorização, notificações, integrações autorizadas, atendimento/contingência, pagamentos, monitoramento e suporte. Também será necessária revisão jurídica e de privacidade, testes em aparelhos reais, materiais e declarações das lojas e aprovação das plataformas.
 
 Nunca armazenar senhas, chaves, tokens ou credenciais neste repositório.
+
+## Backend inicial — Etapa 19
+
+- [Documentação da API inicial](backend/README.md)
+- [Código-fonte do backend](backend/src/main.ts)
+
+A API inicial oferece somente uma rota de saúde. Cadastro, autenticação, banco de dados e integrações ainda não estão implementados.
